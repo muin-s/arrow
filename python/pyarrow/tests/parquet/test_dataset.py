@@ -1342,6 +1342,7 @@ def test_write_to_dataset_options(tempdir):
 @pytest.mark.parametrize("write_dataset_kwarg", (
     ("create_dir", True),
     ("create_dir", False),
+    ("max_rows_per_group", 2),
 ))
 def test_write_to_dataset_kwargs_passed(tempdir, write_dataset_kwarg):
     """Verify kwargs in pq.write_to_dataset are passed onto ds.write_dataset"""

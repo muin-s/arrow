@@ -2312,9 +2312,11 @@ def write_to_dataset(table, root_path, partition_cols=None,
     for key in inspect.signature(ds.write_dataset).parameters:
         if key in kwargs:
             write_dataset_kwargs[key] = kwargs.pop(key)
-    write_dataset_kwargs['max_rows_per_group'] = kwargs.pop(
+    row_group_size = kwargs.pop(
         'row_group_size', kwargs.pop("chunk_size", None)
     )
+    if row_group_size is not None:
+        write_dataset_kwargs['max_rows_per_group'] = row_group_size
 
     if metadata_collector is not None:
         def file_visitor(written_file):
